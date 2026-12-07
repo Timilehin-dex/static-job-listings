@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "League Spartan", sans-serif;
+  --color-brand: hsl(180 29% 50%);
+  --color-page: hsl(180 52% 96%);
+  --color-muted: hsl(180 8% 52%);
+  --color-ink: hsl(180 14% 20%);
+  --shadow-card: 0 15px 20px -5px hsl(180 29% 50% / 0.15);
+}
+
+@layer base {
+  [hidden] { display: none !important; }
+  body { @apply bg-page font-sans text-[15px] font-medium text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
+}
+
+@layer components {
+  .job { @apply relative flex flex-col rounded-md border-l-5 border-transparent bg-white px-5 pt-8 pb-5 shadow-card md:px-9 md:py-7 lg:flex-row lg:items-center; }
+  .job[hidden] { display: none; }
+  .job.featured { @apply border-brand; }
+  .logo { @apply absolute -top-6 size-12 md:static md:mb-4 md:size-22 lg:mr-6 lg:mb-0; }
+  .badge { @apply rounded-full px-2 pt-1 pb-0.5 text-xs font-bold text-white uppercase; }
+  .meta { @apply flex flex-wrap items-center text-muted; }
+  .meta li + li::before { content: "•"; @apply mx-3; }
+  .tags { @apply mt-4 flex flex-wrap gap-4 border-t border-muted pt-4 lg:mt-0 lg:ml-auto lg:justify-end lg:border-0 lg:pt-0 lg:pl-4; }
+  .tag { @apply cursor-pointer rounded bg-page px-2 pt-1.5 pb-1 font-bold text-brand transition-colors hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white; }
+  .chip { @apply flex overflow-hidden rounded bg-page font-bold text-brand; }
+  .chip span { @apply px-2 pt-2 pb-1; }
+  .chip button { @apply grid w-8 cursor-pointer place-items-center bg-brand hover:bg-ink focus-visible:-outline-offset-4 focus-visible:outline-white; }
+}

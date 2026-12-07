@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Mentor | Job Listings</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&display=swap">
+  <link rel="stylesheet" href="output.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="h-39 bg-brand bg-[url(./images/bg-header-mobile.svg)] bg-cover md:bg-[url(./images/bg-header-desktop.svg)]">
+    <h1 class="sr-only">Job listings</h1>
+  </header>
+
+  <main class="mx-auto max-w-[1158px] px-6 pb-12">
+    <section id="filter-bar" class="relative z-10 -mt-9 flex items-center justify-between gap-4 rounded-md bg-white p-5 shadow-card md:px-10" aria-label="Active filters" hidden>
+      <ul id="filters" class="flex flex-wrap gap-4"></ul>
+      <button type="button" id="clear" class="cursor-pointer font-bold text-muted underline-offset-2 hover:text-brand hover:underline">Clear</button>
+    </section>
+    <p id="status" class="sr-only" role="status"></p>
+
+    <ul id="jobs" class="mt-14 flex flex-col gap-10 md:gap-6">
+      <li class="job featured" data-role="frontend" data-level="senior" data-languages="html css javascript" data-tools="">
+        <img class="logo" src="./images/photosnap.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Photosnap</p><span class="badge bg-brand">New!</span><span class="badge bg-ink">Featured</span>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Senior Frontend Developer</a></h2>
+          <ul class="meta">
+            <li>1d ago</li><li>Full Time</li><li>USA only</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Senior" aria-pressed="false">Senior</button></li>
+          <li><button type="button" class="tag" data-filter="HTML" aria-pressed="false">HTML</button></li>
+          <li><button type="button" class="tag" data-filter="CSS" aria-pressed="false">CSS</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+        </ul>
+      </li>
+      <li class="job featured" data-role="fullstack" data-level="midweight" data-languages="python" data-tools="react">
+        <img class="logo" src="./images/manage.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Manage</p><span class="badge bg-brand">New!</span><span class="badge bg-ink">Featured</span>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Fullstack Developer</a></h2>
+          <ul class="meta">
+            <li>1d ago</li><li>Part Time</li><li>Remote</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Fullstack" aria-pressed="false">Fullstack</button></li>
+          <li><button type="button" class="tag" data-filter="Midweight" aria-pressed="false">Midweight</button></li>
+          <li><button type="button" class="tag" data-filter="Python" aria-pressed="false">Python</button></li>
+          <li><button type="button" class="tag" data-filter="React" aria-pressed="false">React</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="react sass">
+        <img class="logo" src="./images/account.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Account</p><span class="badge bg-brand">New!</span>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Junior Frontend Developer</a></h2>
+          <ul class="meta">
+            <li>2d ago</li><li>Part Time</li><li>USA only</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="React" aria-pressed="false">React</button></li>
+          <li><button type="button" class="tag" data-filter="Sass" aria-pressed="false">Sass</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="frontend" data-level="junior" data-languages="css javascript" data-tools="">
+        <img class="logo" src="./images/myhome.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">MyHome</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Junior Frontend Developer</a></h2>
+          <ul class="meta">
+            <li>5d ago</li><li>Contract</li><li>USA only</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="CSS" aria-pressed="false">CSS</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="fullstack" data-level="midweight" data-languages="javascript ruby" data-tools="sass">
+        <img class="logo" src="./images/loop-studios.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Loop Studios</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Software Engineer</a></h2>
+          <ul class="meta">
+            <li>1w ago</li><li>Full Time</li><li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Fullstack" aria-pressed="false">Fullstack</button></li>
+          <li><button type="button" class="tag" data-filter="Midweight" aria-pressed="false">Midweight</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="Ruby" aria-pressed="false">Ruby</button></li>
+          <li><button type="button" class="tag" data-filter="Sass" aria-pressed="false">Sass</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="backend" data-level="junior" data-languages="ruby" data-tools="ror">
+        <img class="logo" src="./images/faceit.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">FaceIt</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Junior Backend Developer</a></h2>
+          <ul class="meta">
+            <li>2w ago</li><li>Full Time</li><li>UK only</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Backend" aria-pressed="false">Backend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="Ruby" aria-pressed="false">Ruby</button></li>
+          <li><button type="button" class="tag" data-filter="RoR" aria-pressed="false">RoR</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="frontend" data-level="junior" data-languages="html javascript" data-tools="sass">
+        <img class="logo" src="./images/shortly.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Shortly</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Junior Developer</a></h2>
+          <ul class="meta">
+            <li>2w ago</li><li>Full Time</li><li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="HTML" aria-pressed="false">HTML</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="Sass" aria-pressed="false">Sass</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="vue sass">
+        <img class="logo" src="./images/insure.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Insure</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Junior Frontend Developer</a></h2>
+          <ul class="meta">
+            <li>2w ago</li><li>Full Time</li><li>USA only</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="Vue" aria-pressed="false">Vue</button></li>
+          <li><button type="button" class="tag" data-filter="Sass" aria-pressed="false">Sass</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="fullstack" data-level="midweight" data-languages="javascript python" data-tools="django">
+        <img class="logo" src="./images/eyecam-co.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">Eyecam Co.</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Full Stack Engineer</a></h2>
+          <ul class="meta">
+            <li>3w ago</li><li>Full Time</li><li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Fullstack" aria-pressed="false">Fullstack</button></li>
+          <li><button type="button" class="tag" data-filter="Midweight" aria-pressed="false">Midweight</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="Python" aria-pressed="false">Python</button></li>
+          <li><button type="button" class="tag" data-filter="Django" aria-pressed="false">Django</button></li>
+        </ul>
+      </li>
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="react sass">
+        <img class="logo" src="./images/the-air-filter-company.svg" alt="" width="88" height="88">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="mr-2 font-bold text-brand">The Air Filter Company</p>
+          </div>
+          <h2 class="my-2 text-[15px] font-bold md:text-[22px] md:leading-6"><a href="#" class="hover:text-brand">Front-end Dev</a></h2>
+          <ul class="meta">
+            <li>1mo ago</li><li>Part Time</li><li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="tags">
+          <li><button type="button" class="tag" data-filter="Frontend" aria-pressed="false">Frontend</button></li>
+          <li><button type="button" class="tag" data-filter="Junior" aria-pressed="false">Junior</button></li>
+          <li><button type="button" class="tag" data-filter="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="tag" data-filter="React" aria-pressed="false">React</button></li>
+          <li><button type="button" class="tag" data-filter="Sass" aria-pressed="false">Sass</button></li>
+        </ul>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="pb-6 text-center text-xs">
+    Challenge by <a class="text-brand underline" href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a class="text-brand underline" href="#">Your Name Here</a>.
+  </footer>
+</body>
+</html>
